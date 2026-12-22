@@ -1,38 +1,64 @@
+* {
+    box-sizing: border-box;
+}
 body {
     background: #0d1b2e;
     color: white;
     text-align: center;
     font-family: monospace;
-    font-size: min(18px);
-    padding: 16px;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 24px 16px;
     min-height: 100vh;
-    border-radius: 8px;
-}
-* {
-    box-sizing: border-box;
 }
 #tree {
     position: relative;
     width: fit-content;
-    margin: 16px auto;
+    margin: 24px auto;
+    padding: 16px;
+    background: #152741;
 }
 #treeImage {
     display: block;
     width: 300px;
-    max-width: 80vw;
+    max-width: 75vw;
     height: auto;
+    border-radius: 12px;
 }
 #tree.placing {
     outline: 3px dashed gold;
+    outline-offset: 4px;
+    cursor: crosshair;
+}
+button,
+.outline {
+    font: inherit;
+    color: inherit;
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+button {
+    color: white;
+    background: #152741;
 }
 .outline {
     background: transparent;
-    color: inherit;
+}
+button:hover {
+    border-color: gold;
+}
+button:focus-visible,
+#picker input:focus-visible + img {
+    outline: 2px solid gold;
+    outline-offset: 2px;
 }
 .gift {
     position: absolute;
     width: 10%;
     transform: translate(-50%, -50%);
+    transition: transform 0.15s;
 }
 .gift:hover {
     transform: translate(-50%, -50%) scale(1.2);
@@ -40,30 +66,41 @@ body {
 #tree.placing .gift {
     pointer-events: none;
 }
-
 #picker {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-}
-
-#picker {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    justify-content: center;
+    gap: 12px;
 }
 #picker img {
-    width: 56px;
-    height: 56px;
-    padding: 4px;
+    width: 64px;
+    height: 64px;
+    padding: 8px;
     object-fit: contain;
+    background: #152741;
     border: 3px solid transparent;
     border-radius: 12px;
     cursor: pointer;
 }
-
-
+#picker img:hover {
+    border-color: #48617f;
+}
 #picker input:checked + img {
-    border-color: green;
-    background: #e5f3e9;
+    border-color: #3f9b62;
+    background: #152741;
+}
+dialog {
+    border-radius: 10px;
+    padding: 24px;
+}
+dialog input:not([type="radio"]),
+dialog textarea {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 6px auto 16px;
+    padding: 8px 12px;
+    font: inherit;
+    border: 2px solid #48617f;
+    border-radius: 10px;
 }
